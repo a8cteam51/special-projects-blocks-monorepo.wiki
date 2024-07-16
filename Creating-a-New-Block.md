@@ -25,6 +25,9 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 
 ## Development Notes.
 
+- `composer i` on the repo root to pull in our custom WPCS standards.
+- Each folder at the repo root is an individual block plugin. We have a build script that turns these into releases for users to install on a single plugin basis. 
+- Use 1 block plugin per block. The only exception to this is with block dependencies, e.g a tabs block that uses a container block, and then child blocks for content wrapping.
 - Use `wpcomsp` for all namespacing.
 - Add a `CHANGELOG.md` file to your block plugins root.
 - Keep your block project agnostic.
@@ -33,5 +36,10 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 - Style your blocks more thoroughly from within your main project. [You can use block stylesheets to accomplish this in a granular, performant way.](https://developer.wordpress.org/themes/features/block-stylesheets/)
 - Add PHP filters to your block generously, if it is PHP rendered. Think about the next developer who might use this block in their project.
 
+## Code Standards.
 
+This repo uses branch protection. Anything on PR to the `trunk` branch will be subject to review. Please ensure you test your PR with the following:
 
+1. Your PR should represent a single block plugin, block dependencies are the only exception to this.
+2. Your PR should be tested with PHPCS + WPCS, we use WordPress-Extra as the main standard and include a few extra standards via the `phpcs.xml` file in the project root.
+3. Your PR should be linted using the tools provided by [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts), this includes tools for formatting JS/CSS and linting JS/CSS
