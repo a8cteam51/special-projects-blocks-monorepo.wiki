@@ -2,5 +2,9 @@ If you've chosen to create a new block for the monorepo, there's some steps and 
 
 ## Cloning the Monorepo Locally.
 
+### Full Checkout.
+
+### Sparse Checkout.
+
 ## Scaffolding Your Block.
 
