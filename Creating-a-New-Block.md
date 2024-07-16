@@ -21,11 +21,15 @@ Use [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-bl
 
 Note: All block namespacing should be `wpcomsp`, please keep your blocks project agnostic, that means do not include project data, naming, or specific styling in your block.
 
+Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required for our build processes.**
+
 ## Development Notes.
 
 - Use `wpcomsp` for all namespacing.
+- Add a `CHANGELOG.md` file to your block plugins root.
 - Keep your block project agnostic.
 - Blocks in this monorepo should represent wireframes in terms of styling. They should appear as non-broken in the latest `twenty-XYZ` theme, but otherwise all styling for the block should be kept to an absolute minimum in the block itself.
+- If you're adding styling options as controls to the block, this is acceptable (e.g text colour controls), but keep written styles to an absolute minimum. Structural only.
 - Style your blocks more thoroughly from within your main project. [You can use block stylesheets to accomplish this in a granular, performant way.](https://developer.wordpress.org/themes/features/block-stylesheets/)
 - Add PHP filters to your block generously, if it is PHP rendered. Think about the next developer who might use this block in their project.
 
