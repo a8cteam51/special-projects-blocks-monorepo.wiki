@@ -1,1 +1,6 @@
-Content for block creation will go here.
+If you've chosen to create a new block for the monorepo, there's some steps and rules you'll need to follow.
+
+## Cloning the Monorepo Locally.
+
+## Scaffolding Your Block.
+
