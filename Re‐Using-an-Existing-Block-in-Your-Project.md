@@ -1,3 +1,17 @@
+## Introduction.
+
+So you found an existing block you feel will work within the project you're currently working on? Great! You're actively reducing code duplication accross our many, many repos.
+
+When re-using a block, you'll pull it into your project and will likely find you need styling tweaks, maybe some small functionality tweaks. This guide is designed to help you achieve that.
+
+## Setting up the Block in your Dev Environment.
+
+### Using the Block Directly.
+
+### Cloning the Monorepo.
+
+
+
 How to extend or customize blocks in the monorepo, without directly editing the blocks themselves. It’s important to avoid modifying blocks in the monorepo unless absolutely necessary. In that case please contact an engineering lead to discuss your modification plans. If you’re importing an existing block into your project block and need to modify the blocks functionality, styling, or output, there’s a variety of hooks and filters available to do this.
 
 Re-styling the block: https://developer.wordpress.org/themes/features/block-stylesheets/
