@@ -8,7 +8,18 @@ When re-using a block, you'll pull it into your project and will likely find you
 
 ### Using the Block Directly.
 
+To use a block directly, [grab its latest release from the repo](https://github.com/a8cteam51/special-projects-blocks-monorepo/releases), and install the main asset ZIP file as a regular plugin. Activate that plugin and you have access to the block.
+
 ### Cloning the Monorepo.
+
+If you'd prefer to have access to the full monorepo to have a selection of blocks available, you'll need to follow a few steps:
+
+1. Clone monorepo into `/plugins/`
+1. Activate the `WordPress.com Special Projects Blocks Monorepo Autoloader` plugin.
+1. Run npm i and npm run build in whatever block plugin folder(s) you want to work with.
+1. That block plugin will be autoloaded in the background.
+
+At this point you'll have your chosen blocks available to you in the editor.
 
 
 
