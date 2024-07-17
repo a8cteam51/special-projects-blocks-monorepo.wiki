@@ -2,7 +2,7 @@
 
 Carefully consider, do you need to update the block to achieve what you need? Will your update benefit all users of the block, or just the project you're working on?
 
-There are so many hooks and filters available to blocks now that you should be able to hugely customize a block directly from your project (See the re-using an existing block page) and so updates to existing blocks should be rare, beyond bug fixing or general code improvement.
+There are so many hooks and filters available to blocks now that you should be able to hugely customize a block directly from your project ([See the re-using an existing block page](https://github.com/a8cteam51/special-projects-blocks-monorepo/wiki/Re%E2%80%90Using-an-Existing-Block-in-Your-Project)) and so updates to existing blocks should be rare, beyond bug fixing or general code improvement.
 
 ## Things to Remember.
 
