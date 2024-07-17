@@ -37,3 +37,7 @@ For project delivery the expectation is:
 
 1. Custom developed blocks live in the monorepo, and your project handles its own custom styling of these.
 2. The custom blocks used in the project will be installed as regular block plugins and not tracked in the project repo. This allows auto-updates to function as normal.
+
+## Exclusions.
+
+There are cases where blocks can be excluded from the monorepo system and built siloed in the project private repo instead. Also some very specific internal server setups may also require this. This exclusion will typically be when a block is so complex and custom that it serves no predictable re-use for any other project. Please clear this with Engineering Leads and use this exception only when it's most applicable.
