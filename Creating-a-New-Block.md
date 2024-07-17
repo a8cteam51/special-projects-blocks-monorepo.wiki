@@ -37,6 +37,7 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 
 - `composer i` on the repo root to pull in our custom WPCS standards.
 - Each folder at the repo root is an individual block plugin. We have a build script that turns these into releases for users to install on a single plugin basis. 
+- Ensure your plugin entry filename matches your plugin folder name. e.g `plugin-slug/plugin-slug.php`
 - Use 1 block plugin per block. The only exception to this is with block dependencies, e.g a tabs block that uses a container block, and then child blocks for content wrapping.
 - Use `wpcomsp` for all namespacing.
 - Add a `CHANGELOG.md` file to your block plugins root.
@@ -47,6 +48,42 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 - Add PHP filters to your block generously, if it is PHP rendered. Think about the next developer who might use this block in their project.
 - Ensure your plugin description, and block description `block.json` is verbose and clear. We will re-use these in automated tooling.
 - Add a `screenshot.png` to the root of your block plugin. This should be 1200x800px (width by height) and show your block as it appears in your project. Try to make it clear the blocks purpose. This will be used in automated tooling.
+
+## Auto Updater.
+
+This repo includes an auto-update class in the `/.utilities/` folder. Copy this into your plugin inside a `/classes/` folder at the plugin root. You should then add the following code to your plugins entry PHP file:
+
+```php
+// If no other WPCOMSP Block Plugin added the self update class, add it.
+if ( ! class_exists( 'WPCOMSP_Blocks_Self_Update' ) ) {
+	require __DIR__ . '/classes/class-wpcomsp-blocks-self-update.php';
+
+	$wpcomsp_blocks_self_update = WPCOMSP_Blocks_Self_Update::get_instance();
+	$wpcomsp_blocks_self_update->hooks();
+}
+
+/**
+ * Setup auto-updates for this plugin from our monorepo.
+ * Done in an anonymous function for simplicity in making this a drop-in snippet.
+ *
+ * @param array $blocks Array of plugin files.
+ *
+ * @return array
+ */
+add_filter(
+	'wpcomsp_installed_blocks',
+	function ( $blocks ) {
+		$plugin_data = get_plugin_data( __FILE__ );
+
+		// Add the plugin slug here to enable autoupdates.
+		$blocks[] = 'dynamic-table-of-contents';
+
+		return $blocks;
+	}
+);
+```
+
+Be sure to replace `'dynamic-table-of-contents'` with your own plugins slug. In doing this we create an auto-updater that works even if a site has multiple monorepo blocks installed.
 
 ## Code Standards.
 
