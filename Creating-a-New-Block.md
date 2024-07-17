@@ -45,6 +45,8 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 - If you're adding styling options as controls to the block, this is acceptable (e.g text colour controls), but keep written styles to an absolute minimum. Structural only.
 - Style your blocks more thoroughly from within your main project. [You can use block stylesheets to accomplish this in a granular, performant way.](https://developer.wordpress.org/themes/features/block-stylesheets/)
 - Add PHP filters to your block generously, if it is PHP rendered. Think about the next developer who might use this block in their project.
+- Ensure your plugin description, and block description `block.json` is verbose and clear. We will re-use these in automated tooling.
+- Add a `screenshot.png` to the root of your block plugin. This should be 1200x800px (width by height) and show your block as it appears in your project. Try to make it clear the blocks purpose. This will be used in automated tooling.
 
 ## Code Standards.
 
