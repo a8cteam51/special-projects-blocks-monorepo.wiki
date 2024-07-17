@@ -7,6 +7,8 @@ The introduction of this monorepo system is a fundamental shake-up for how we bu
 
 Using this monorepo and its associated rules will cause initial small amounts of disruption, there's no getting around this. I would expect that within 3 months after launch, everyone should feel comfortable with the system.
 
+At all points our main plan is to reduce disruption to your processes caused by this system. Please provide feedback to Engineering Leads early and often if you feel unnecessarily blocked.
+
 ## Project Expectations.
 
 ### Scoping.
@@ -24,3 +26,7 @@ Lastly, you should now be left with a list of blocks that will need custom devel
 * Block list and anticipated areas these will be used
 
 An engineering lead will approve your list and this will reduce project blocking once development starts.
+
+## Development.
+
+## Delivery.
