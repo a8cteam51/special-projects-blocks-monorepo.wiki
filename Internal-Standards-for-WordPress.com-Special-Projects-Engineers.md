@@ -29,4 +29,11 @@ An engineering lead will approve your list and this will reduce project blocking
 
 ## Development.
 
+Follow the appropriate pages in this wiki for creating a new block, or updating an existing block.
+
 ## Delivery.
+
+For project delivery the expectation is:
+
+1. Custom developed blocks live in the monorepo, and your project handles its own custom styling of these.
+2. The custom blocks used in the project will be installed as regular block plugins and not tracked in the project repo. This allows auto-updates to function as normal.
