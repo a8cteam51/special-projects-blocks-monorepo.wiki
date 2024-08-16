@@ -26,6 +26,7 @@ At this point you'll have your chosen blocks available to you in the editor.
 On a basic level, if a block is a good fit for your project, you're likely only to be styling it for your project. The preferred method of this is to enqueue a block stylesheet from your theme. This ensures that the block styling within your project stays granular and is enqueued only when needed.
 
 * Re-styling the block: https://developer.wordpress.org/themes/features/block-stylesheets/
+* Extending the block: https://developer.wordpress.org/news/2024/08/15/how-to-extend-a-wordpress-block/
 
 ## Advanced Block Re-Use.
 
