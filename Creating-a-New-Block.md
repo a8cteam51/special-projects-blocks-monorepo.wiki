@@ -8,6 +8,8 @@ Take a moment before creating a new block, do you actually need it? Could you cr
 
 This list is sure to grow. The gold standard for any block development, is simply not creating a new block. We reduce our maintenance burden and overall reliance on developed code if we make use of the tools that already exist.
 
+[Here's a fantastic article on how to extend existing blocks.](https://developer.wordpress.org/news/2024/08/15/how-to-extend-a-wordpress-block/)
+
 If you considered your options carefully, and you've chosen to create a new block for the monorepo, there's some steps and rules you'll need to follow.
 
 ## Cloning the Monorepo Locally.
