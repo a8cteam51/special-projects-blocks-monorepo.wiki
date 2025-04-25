@@ -29,9 +29,9 @@ TL:DR
 
 ## Scaffolding Your Block.
 
-Use [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-block) to scaffold your block. If you cloned the entire monorepo locally, you would `cd` into the monorepo root, and then use `npx @wordpress/create-block@latest plugin-slug --namespace wpcomsp` to create your block scaffold.
+Use [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-block) to scaffold your block. If you cloned the entire monorepo locally, you would `cd` into the monorepo root, and then use `npx @wordpress/create-block@latest plugin-slug --namespace a8csp` to create your block scaffold.
 
-Note: All block namespacing should be `wpcomsp`, please keep your blocks project agnostic, that means do not include project data, naming, or specific styling in your block.
+Note: All block namespacing should be `a8csp`, please keep your blocks project agnostic, that means do not include project data, naming, or specific styling in your block.
 
 Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required for our build processes.**
 
@@ -41,7 +41,7 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 - Each folder at the repo root is an individual block plugin. We have a build script that turns these into releases for users to install on a single plugin basis. 
 - Ensure your plugin entry filename matches your plugin folder name. e.g `plugin-slug/plugin-slug.php`
 - Use 1 block plugin per block. The only exception to this is with block dependencies, e.g a tabs block that uses a container block, and then child blocks for content wrapping.
-- Use `wpcomsp` for all namespacing.
+- Use `a8csp` for all namespacing.
 - Add a `CHANGELOG.md` file to your block plugins root.
 - Keep your block project agnostic.
 - Blocks in this monorepo should represent wireframes in terms of styling. They should appear as non-broken in the latest `twenty-XYZ` theme, but otherwise all styling for the block should be kept to an absolute minimum in the block itself.
