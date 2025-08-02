@@ -53,7 +53,15 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 
 ## Auto Updater.
 
-This repo includes an auto-update class in the `/.utilities/` folder. Copy this into your plugin inside a `/classes/` folder at the plugin root. You should then add the following code to your plugins entry PHP file:
+### Update URI.
+
+Add the Update URI to the plugin's entry PHP file header in the format `Update URI: https://opsoasis.wpspecialprojects.com/{plugin-slug}/`. 
+For example: `Update URI: https://opsoasis.wpspecialprojects.com/dynamic-table-of-contents/`
+
+
+### Auto Update Class.
+
+This repo includes an auto-update class in the `/.utilities/` folder. Copy this into your plugin inside a `/classes/` folder at the plugin root. You should then add the following code to your plugin's entry PHP file:
 
 ```php
 // If no other WPCOMSP Block Plugin added the self update class, add it.
