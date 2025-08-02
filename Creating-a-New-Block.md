@@ -56,6 +56,7 @@ Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required f
 ### Update URI.
 
 Add the Update URI to the plugin's entry PHP file header in the format `Update URI: https://opsoasis.wpspecialprojects.com/{plugin-slug}/`. 
+
 For example: `Update URI: https://opsoasis.wpspecialprojects.com/dynamic-table-of-contents/`
 
 
