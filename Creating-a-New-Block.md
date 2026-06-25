@@ -33,7 +33,7 @@ Use [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-bl
 
 Note: All block namespacing should be `a8csp`, please keep your blocks project agnostic, that means do not include project data, naming, or specific styling in your block.
 
-Note: Add a `CHANGELOG.md` file to your block plugins root. **This is Required for our build processes.**
+Note: Add a `CHANGELOG.md` file to your block plugin's root. We keep one per plugin as a project convention. (The release workflow itself reads the plugin's `readme.txt` for release notes, not `CHANGELOG.md`.)
 
 ## Development Notes.
 
