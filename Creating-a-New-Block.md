@@ -29,13 +29,21 @@ TL:DR
 
 ## Scaffolding Your Block.
 
-Use [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-block) to scaffold your block. If you cloned the entire monorepo locally, you would `cd` into the monorepo root, and then use `npx @wordpress/create-block@latest plugin-slug --namespace a8csp` to create your block scaffold.
+From the monorepo root, run:
+
+```sh
+npm run new-block -- plugin-slug "Block Title"
+```
+
+Add `--dynamic` for a server-rendered (PHP `render.php`) block. This wraps [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-block) with the `a8csp` namespace and applies all of our conventions for you: the matching `plugin-slug/plugin-slug.php` entry file, the plugin header (author, Update URI, GPL license, text domain), the self-update class and its wiring, a non-boilerplate `readme.txt`, and a `CHANGELOG.md`.
+
+The repo's [CONTRIBUTING.md](https://github.com/a8cteam51/special-projects-blocks-monorepo/blob/trunk/CONTRIBUTING.md#creating-a-new-block) is the canonical, always-current guide — refer to it if this page and the repo ever disagree.
 
 Note: All block namespacing should be `a8csp`, please keep your blocks project agnostic, that means do not include project data, naming, or specific styling in your block.
 
-Note: Add a `CHANGELOG.md` file to your block plugin's root. We keep one per plugin as a project convention. (The release workflow itself reads the plugin's `readme.txt` for release notes, not `CHANGELOG.md`.)
-
 ## Development Notes.
+
+> `npm run new-block` already applies the mechanical conventions below (namespace, entry filename, `CHANGELOG.md`, plugin header, self-update). They're documented here so you understand them, and for hand-built or older blocks.
 
 - `composer i` on the repo root to pull in our custom WPCS standards.
 - Each folder at the repo root is an individual block plugin. We have a build script that turns these into releases for users to install on a single plugin basis. 
@@ -52,6 +60,8 @@ Note: Add a `CHANGELOG.md` file to your block plugin's root. We keep one per plu
 - Add a `screenshot.png` to the root of your block plugin. This should be 1200x800px (width by height) and show your block as it appears in your project. Try to make it clear the blocks purpose. This will be used in automated tooling.
 
 ## Auto Updater.
+
+> If you scaffolded with `npm run new-block`, auto-updates are already wired up — the Update URI and the self-update class below are added for you. This section is for reference, or for adding auto-updates to an older block by hand.
 
 ### Update URI.
 
