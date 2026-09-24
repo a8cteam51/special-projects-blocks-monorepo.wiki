@@ -41,3 +41,8 @@ For project delivery the expectation is:
 ## Exclusions.
 
 There are cases where blocks can be excluded from the monorepo system and built siloed in the project private repo instead. Also some very specific internal server setups may also require this. This exclusion will typically be when a block is so complex and custom that it serves no predictable re-use for any other project. Please clear this with Engineering Leads and use this exception only when it's most applicable.
+
+Once an exclusion is cleared, mark the block in the project repo so CI lets it stay:
+
+* **Projects generated from [a8csp-project-template](https://github.com/a8cteam51/a8csp-project-template):** list the path of every tracked `block.json` for that block (both the source and the built copy) in `.github/blocks-allowlist`, one path per line; `#` starts a comment. The Quality workflow's error message points there too.
+* **Projects generated from the older team51-project-scaffold:** add `"ignoreBlockJsonCheck": true` to the block's `block.json`.
