@@ -1,7 +1,8 @@
 ## Do you ACTUALLY Need a New Block?
 
-Take a moment before creating a new block, do you actually need it? Could you create what's needed using core tools? Consider:
+Take a moment before creating a new block, do you actually need it? Could you create what's needed using core tools, or an existing plugin? Consider:
 
+* A vetted third-party plugin, see [THIRD-PARTY-BLOCKS.md](https://github.com/a8cteam51/special-projects-blocks-monorepo/blob/trunk/THIRD-PARTY-BLOCKS.md).
 * Patterns.
 * The Block Bindings API.
 * The Interactivity API.

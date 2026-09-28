@@ -17,7 +17,7 @@ During the scoping phase of your project (e.g after receiving i1 designs) please
 
 Next, go through that list and weed out any that can be achieved with custom block styles, or patterns.
 
-Once you have a final(ish) list of required custom blocks, check this monorepo to see if any blocks here match or closely match your requirements. As this monorepo matures the likelihood of this will increase.
+Once you have a final(ish) list of required custom blocks, check this monorepo to see if any blocks here match or closely match your requirements. As this monorepo matures the likelihood of this will increase. Also check [THIRD-PARTY-BLOCKS.md](https://github.com/a8cteam51/special-projects-blocks-monorepo/blob/trunk/THIRD-PARTY-BLOCKS.md) for vetted third-party plugins that already cover the need.
 
 Lastly, you should now be left with a list of blocks that will need custom development for your project. Please ping engineering leads to have this list verified. Include in the ping:
 
