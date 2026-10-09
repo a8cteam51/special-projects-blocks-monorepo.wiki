@@ -36,7 +36,7 @@ From the monorepo root, run:
 npm run new-block -- plugin-slug "Block Title"
 ```
 
-Add `--dynamic` for a server-rendered (PHP `render.php`) block. This wraps [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-block) with the `a8csp` namespace and applies all of our conventions for you: the matching `plugin-slug/plugin-slug.php` entry file, the plugin header (author, Update URI, GPL license, text domain), the self-update class and its wiring, a non-boilerplate `readme.txt`, and a `CHANGELOG.md`.
+Add `--dynamic` for a server-rendered (PHP `render.php`) block. This wraps [@wordpress/create-block](https://www.npmjs.com/package/@wordpress/create-block) with the `a8csp` namespace and applies all of our conventions for you: the matching `plugin-slug/plugin-slug.php` entry file, the plugin header (author, Update URI, GPL license, text domain), a non-boilerplate `readme.txt`, and a `CHANGELOG.md`.
 
 The repo's [CONTRIBUTING.md](https://github.com/a8cteam51/special-projects-blocks-monorepo/blob/trunk/CONTRIBUTING.md#creating-a-new-block) is the canonical, always-current guide — refer to it if this page and the repo ever disagree.
 
@@ -44,7 +44,7 @@ Note: All block namespacing should be `a8csp`, please keep your blocks project a
 
 ## Development Notes.
 
-> `npm run new-block` already applies the mechanical conventions below (namespace, entry filename, `CHANGELOG.md`, plugin header, self-update). They're documented here so you understand them, and for hand-built or older blocks.
+> `npm run new-block` already applies the mechanical conventions below (namespace, entry filename, `CHANGELOG.md`, plugin header). They're documented here so you understand them, and for hand-built or older blocks.
 
 - `composer i` on the repo root to pull in our custom WPCS standards.
 - Each folder at the repo root is an individual block plugin. We have a build script that turns these into releases for users to install on a single plugin basis. 
@@ -52,6 +52,7 @@ Note: All block namespacing should be `a8csp`, please keep your blocks project a
 - Use 1 block plugin per block. The only exception to this is with block dependencies, e.g a tabs block that uses a container block, and then child blocks for content wrapping.
 - Use `a8csp` for all namespacing.
 - Add a `CHANGELOG.md` file to your block plugins root.
+- Keep the `Update URI` header pointing at this repository: `Update URI: https://github.com/a8cteam51/special-projects-blocks-monorepo/`. It stops WordPress offering an unrelated WordPress.org plugin with the same slug as an update.
 - Keep your block project agnostic.
 - Blocks in this monorepo should represent wireframes in terms of styling. They should appear as non-broken in the latest `twenty-XYZ` theme, but otherwise all styling for the block should be kept to an absolute minimum in the block itself.
 - If you're adding styling options as controls to the block, this is acceptable (e.g text colour controls), but keep written styles to an absolute minimum. Structural only.
@@ -59,53 +60,6 @@ Note: All block namespacing should be `a8csp`, please keep your blocks project a
 - Add PHP filters to your block generously, if it is PHP rendered. Think about the next developer who might use this block in their project.
 - Ensure your plugin description, and block description `block.json` is verbose and clear. We will re-use these in automated tooling.
 - Add a `screenshot.png` to the root of your block plugin. This should be 1200x800px (width by height) and show your block as it appears in your project. Try to make it clear the blocks purpose. This will be used in automated tooling.
-
-## Auto Updater.
-
-> If you scaffolded with `npm run new-block`, auto-updates are already wired up — the Update URI and the self-update class below are added for you. This section is for reference, or for adding auto-updates to an older block by hand.
-
-### Update URI.
-
-Add the Update URI to the plugin's entry PHP file header in the format `Update URI: https://opsoasis.wpspecialprojects.com/{plugin-slug}/`. 
-
-For example: `Update URI: https://opsoasis.wpspecialprojects.com/dynamic-table-of-contents/`
-
-
-### Auto Update Class.
-
-This repo includes an auto-update class in the `/.utilities/` folder. Copy this into your plugin inside a `/classes/` folder at the plugin root. You should then add the following code to your plugin's entry PHP file:
-
-```php
-// If no other WPCOMSP Block Plugin added the self update class, add it.
-if ( ! class_exists( 'WPCOMSP_Blocks_Self_Update' ) ) {
-	require __DIR__ . '/classes/class-wpcomsp-blocks-self-update.php';
-
-	$wpcomsp_blocks_self_update = WPCOMSP_Blocks_Self_Update::get_instance();
-	$wpcomsp_blocks_self_update->hooks();
-}
-
-/**
- * Setup auto-updates for this plugin from our monorepo.
- * Done in an anonymous function for simplicity in making this a drop-in snippet.
- *
- * @param array $blocks Array of plugin files.
- *
- * @return array
- */
-add_filter(
-	'wpcomsp_installed_blocks',
-	function ( $blocks ) {
-		$plugin_data = get_plugin_data( __FILE__ );
-
-		// Add the plugin slug here to enable autoupdates.
-		$blocks[] = 'dynamic-table-of-contents';
-
-		return $blocks;
-	}
-);
-```
-
-Be sure to replace `'dynamic-table-of-contents'` with your own plugins slug. In doing this we create an auto-updater that works even if a site has multiple monorepo blocks installed.
 
 ## Code Standards.
 
